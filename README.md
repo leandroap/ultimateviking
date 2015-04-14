@@ -1,22 +1,23 @@
-**Game The Ultimate Viking**
+# **Game The Ultimate Viking** #
 
-História
+## **História** ##
+
 Após anos de pilhagem os vikings da ilha de Drifandi conquistaram muitos inimigos, a maioria deles piratas. Porém tinham uma vantagem, apenas os moradores desta ilha conheciam sua localização. Um dia, após pilharem um navio em alto mar, o papagaio do capitão, sem ser notado, ocultou-se no navio viking, e após chegarem na ilha, retornou ao capitão e os guiou até a ilha de Drifandi. Chegando sem serem notados, destruíram todos os guerreiros e seus suprimentos. Apenas o viking mais bravo da ilha sobreviveu, “Agnar o Guerreiro”.
 Agnar era um méstre na arte do machado, e aproveitando tudo que lhe restará jurou defender com sua vida o que restou de Drifandi.
 
-Definições
-Estilo de jogo: Tower Defence onde Agnar esteja na estremidade esquerda da tela e os inimigos venham da estremidade direita da tela em sua direção
-Quantidade de jogadores: 1
-Quantidade de fases: “Endless Mode”
-Condição para vitória: Não há. Baseado em "Best Score"
-Condição para derrota: Se 3 inimigos ultrapassar a linha do herói
-Jogabilidade: Deve ser um jogo simples, baseado em “tap” para disparar seus machados e matar seus inimigos.
-Inimigos: Deve possuir 2 tipos de inimigos com as seguintes características:
-	- Inimigo 1: Velocidade rápida porém com pouca resistência
-	- Inimigo 2: Velocidade moderada com uma resistência moderada
-Power UP: Sim, faz com que o poder de Agnar aumente temporariamente
+## **Definições** ##
+### Estilo de jogo: ### Tower Defence onde Agnar esteja na estremidade esquerda da tela e os inimigos venham da estremidade direita da tela em sua direção
+### Quantidade de jogadores: ### 1
+### Quantidade de fases: ###  “Endless Mode”
+### Condição para vitória: ###  Não há. Baseado em "Best Score"
+### Condição para derrota: ###  Se 3 inimigos ultrapassar a linha do herói
+### Jogabilidade: ###  Deve ser um jogo simples, baseado em “tap” para disparar seus machados e matar seus inimigos.
+### Inimigos: ###  Deve possuir 2 tipos de inimigos com as seguintes características:
+* Inimigo 1: Velocidade rápida porém com pouca resistência
+* Inimigo 2: Velocidade moderada com uma resistência moderada
+### Power UP: ###  Sim, faz com que o poder de Agnar aumente temporariamente
 
-Regras
+## **Regras** ##
 - O app deve ser feito para iPad na posição landscape (1024w x 768h)
 - O app, deve possuir 3 cenas: Intro (Apresentação / Loading / splash personalizada), Home (Exibição do nome do jogo, botão iniciar e exibição Hi-Score) e Ingame (jogo propriamente dito)
 - O jogo deve possuir sistema de pause/resume com feedback ao jogador
@@ -35,7 +36,7 @@ Regras
 - A cada 50 pontos que o jogador fizer, a geração dos inimigos deve ser ligeiramente acelerada, fazendo assim com que a dificuldade aumente
 - Toda música e som deve ser aplicado à cada situação
 
-**Imagens**
+## **Imagens** ##
 ￼￼
 Loading screen
 
@@ -66,8 +67,8 @@ Status quando dois inimgos ultrapassarem a linha
 ￼
 Fim de jogo apos 3 inimigos ultrapassarem a linha
 
-Desafios Extras
-- Pause/Resume ao sair do jogo: Caso o jogo esteja em andamento e o usuário sair do jogo utilizando o "home button" do dispositivo, o jogo deve entrar em modo pause da mesma forma que ao clicar no botão "pause" durante o jogo
-- Customização dos elementos: Com o jogo criado, altere as imagens mudando o tema do jogo. Não esqueca de fazer alterações nos tamanhos dos elementos e outras propriedades que dependam do conteúdo e formato das imagens utilizadas
-- Agnar animado: Fazer com que Agnar tenha animaçao ao arremeçar um machado
-- App Universal: Construir um app único que funcione tanto para iPhone de 3.5'' e 4'' quanto para iPad. Ambos apenas em landscape
+## **Desafios Extras** ##
+* Pause/Resume ao sair do jogo: Caso o jogo esteja em andamento e o usuário sair do jogo utilizando o "home button" do dispositivo, o jogo deve entrar em modo pause da mesma forma que ao clicar no botão "pause" durante o jogo
+* Customização dos elementos: Com o jogo criado, altere as imagens mudando o tema do jogo. Não esqueca de fazer alterações nos tamanhos dos elementos e outras propriedades que dependam do conteúdo e formato das imagens utilizadas
+* Agnar animado: Fazer com que Agnar tenha animaçao ao arremeçar um machado
+* App Universal: Construir um app único que funcione tanto para iPhone de 3.5'' e 4'' quanto para iPad. Ambos apenas em landscape
