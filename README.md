@@ -37,34 +37,34 @@ Agnar era um méstre na arte do machado, e aproveitando tudo que lhe restará ju
 - Toda música e som deve ser aplicado à cada situação
 
 ## **Imagens** ##
-￼￼
+￼￼![iOS Simulator Screen Shot Mar 4, 2015, 10.05.14 AM.png](https://bitbucket.org/repo/9yq9e9/images/3955431327-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.05.14%20AM.png)
 Loading screen
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.05.16 AM.png](https://bitbucket.org/repo/9yq9e9/images/1974921610-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.05.16%20AM.png)
 Home Screen
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.05.19 AM.png](https://bitbucket.org/repo/9yq9e9/images/3118502155-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.05.19%20AM.png)
 Inicio do jogo
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.05.41 AM.png](https://bitbucket.org/repo/9yq9e9/images/978613882-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.05.41%20AM.png)
 Geração dos inimigos
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.08.22 AM.png](https://bitbucket.org/repo/9yq9e9/images/3676339097-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.08.22%20AM.png)
 Particulas na morte de inimigo
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.08.09 AM.png](https://bitbucket.org/repo/9yq9e9/images/2726718217-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.08.09%20AM.png)
 Powerup gerado após morte do inimigo
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.05.53 AM.png](https://bitbucket.org/repo/9yq9e9/images/1663445288-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.05.53%20AM.png)
 Agnar com powerup
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.06.13 AM.png](https://bitbucket.org/repo/9yq9e9/images/3880878310-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.06.13%20AM.png)
 Status quando um inimgo ultrapassar a linha
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.08.45 AM.png](https://bitbucket.org/repo/9yq9e9/images/2710216943-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.08.45%20AM.png)
 Status quando dois inimgos ultrapassarem a linha
 
-￼
+￼![iOS Simulator Screen Shot Mar 4, 2015, 10.09.45 AM.png](https://bitbucket.org/repo/9yq9e9/images/62402830-iOS%20Simulator%20Screen%20Shot%20Mar%204,%202015,%2010.09.45%20AM.png)
 Fim de jogo apos 3 inimigos ultrapassarem a linha
 
 ## **Desafios Extras** ##
