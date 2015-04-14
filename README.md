@@ -19,6 +19,7 @@ Agnar era um méstre na arte do machado, e aproveitando tudo que lhe restará ju
 **Jogabilidade:** Deve ser um jogo simples, baseado em “tap” para disparar seus machados e matar seus inimigos.
 
 **Inimigos:** Deve possuir 2 tipos de inimigos com as seguintes características:
+
 * Inimigo 1: Velocidade rápida porém com pouca resistência
 * Inimigo 2: Velocidade moderada com uma resistência moderada
 
