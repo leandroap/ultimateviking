@@ -6,16 +6,16 @@ Após anos de pilhagem os vikings da ilha de Drifandi conquistaram muitos inimig
 Agnar era um méstre na arte do machado, e aproveitando tudo que lhe restará jurou defender com sua vida o que restou de Drifandi.
 
 ## **Definições** ##
-### Estilo de jogo: ### Tower Defence onde Agnar esteja na estremidade esquerda da tela e os inimigos venham da estremidade direita da tela em sua direção
-### Quantidade de jogadores: 1
-### Quantidade de fases:  “Endless Mode”
-### Condição para vitória:  Não há. Baseado em "Best Score"
-### Condição para derrota: Se 3 inimigos ultrapassar a linha do herói
-### Jogabilidade: Deve ser um jogo simples, baseado em “tap” para disparar seus machados e matar seus inimigos.
-### Inimigos: Deve possuir 2 tipos de inimigos com as seguintes características:
+**Estilo de jogo:** Tower Defence onde Agnar esteja na estremidade esquerda da tela e os inimigos venham da estremidade direita da tela em sua direção
+**Quantidade de jogadores:** 1
+**Quantidade de fases:**  “Endless Mode”
+**Condição para vitória:**  Não há. Baseado em "Best Score"
+**Condição para derrota:** Se 3 inimigos ultrapassar a linha do herói
+**Jogabilidade:** Deve ser um jogo simples, baseado em “tap” para disparar seus machados e matar seus inimigos.
+**Inimigos:** Deve possuir 2 tipos de inimigos com as seguintes características:
 * Inimigo 1: Velocidade rápida porém com pouca resistência
 * Inimigo 2: Velocidade moderada com uma resistência moderada
-### Power UP:  Sim, faz com que o poder de Agnar aumente temporariamente
+**Power UP:**  Sim, faz com que o poder de Agnar aumente temporariamente
 
 ## **Regras** ##
 - O app deve ser feito para iPad na posição landscape (1024w x 768h)
