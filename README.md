@@ -1,4 +1,4 @@
-Game The Ultimate Viking
+**Game The Ultimate Viking**
 
 História
 Após anos de pilhagem os vikings da ilha de Drifandi conquistaram muitos inimigos, a maioria deles piratas. Porém tinham uma vantagem, apenas os moradores desta ilha conheciam sua localização. Um dia, após pilharem um navio em alto mar, o papagaio do capitão, sem ser notado, ocultou-se no navio viking, e após chegarem na ilha, retornou ao capitão e os guiou até a ilha de Drifandi. Chegando sem serem notados, destruíram todos os guerreiros e seus suprimentos. Apenas o viking mais bravo da ilha sobreviveu, “Agnar o Guerreiro”.
