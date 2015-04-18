@@ -11,6 +11,7 @@ enum StateMachineScenes {
 	case LoadScene
 	case HomeScene
 	case GameScene
+    case ConfigurationScene
 };
 
 class StateMachine {
@@ -41,6 +42,8 @@ class StateMachine {
 			return HomeScene()
 		case StateMachineScenes.GameScene:
 			return GameScene()
+        case StateMachineScenes.ConfigurationScene:
+            return ConfigurationScene()
 		default:
 			return CCScene()
 		}
