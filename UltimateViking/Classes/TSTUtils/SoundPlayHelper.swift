@@ -9,9 +9,10 @@ import Foundation
 
 enum GameMusicAndSoundFx:String {
 	case MusicInGame = "MusicInGame.mp3"
-	case SoundFXButtonTap = "SoundFXButtonTap.mp3"
+	case SoundFXBTap = "SoundFXButtonTap.mp3"
+    case SoundFXPuf = "SoundFXPuf.mp3"
 	
-	static let allSoundFx = [SoundFXButtonTap]
+	static let allSoundFx = [SoundFXBTap,SoundFXPuf]
 }
 
 class SoundPlayHelper {

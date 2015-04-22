@@ -37,18 +37,6 @@ class HomeScene : CCScene {
         letras = ["V","I","K","I","N","G","S"]
         
         SceneObjectsHelper.sharedInstance.writeImgLetter(logoX, y: logoY, anchorpoint: anchorPoint, letras: letras, origin: self)
-        
-		/*let title1:CCLabelTTF = CCLabelTTF(string: "The Ultimate", fontName: "Times New Roman", fontSize: 100.0)
-		title1.color = CCColor.redColor()
-		title1.position = CGPointMake(self.screenSize.width/2, self.screenSize.height - 70)
-		title1.anchorPoint = CGPointMake(0.5, 0.5)
-		self.addChild(title1)
-        
-        let title2:CCLabelTTF = CCLabelTTF(string: "Viking", fontName: "Times New Roman", fontSize: 100.0)
-        title2.color = CCColor.redColor()
-        title2.position = CGPointMake(self.screenSize.width/2, title1.position.y - 100)
-        title2.anchorPoint = CGPointMake(0.5, 0.5)
-        self.addChild(title2)*/
 
 		// Start Button
         let startButton:CCButton = CCButton(title:"", spriteFrame:CCSprite.spriteWithImageNamed("textGetReady.png").spriteFrame)
@@ -65,13 +53,13 @@ class HomeScene : CCScene {
         self.addChild(bg2)
         
         let score1:CCLabelTTF = CCLabelTTF(string: "Best Score: ", fontName: "Times New Roman", fontSize: 50.0)
-        score1.color = CCColor.cyanColor()
+        score1.color = CCColor.brownColor()
         score1.position = CGPointMake(self.screenSize.width/2 - 35, 50)
         score1.anchorPoint = CGPointMake(0.5, 0.5)
         self.addChild(score1)
         
         let score2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Times New Roman", fontSize: 50.0)
-        score2.color = CCColor.cyanColor()
+        score2.color = CCColor.brownColor()
         score2.position = CGPointMake(score1.position.x + score1.dimensions.width + 130, score1.position.y)
         score2.anchorPoint = CGPointMake(0.5, 0.5)
         self.addChild(score2)
@@ -108,10 +96,7 @@ class HomeScene : CCScene {
 		super.onEnter()
 	}
 
-	// MARK: - Private Methods
-	//func startTap(sender:AnyObject) {
-	//	StateMachine.sharedInstance.changeScene(StateMachineScenes.GameScene, isFade:true)
-	//}
+	// MARK: - Private Methodsx
 
 	// MARK: - Public Methods
     /*
