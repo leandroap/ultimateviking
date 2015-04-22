@@ -14,12 +14,13 @@ class GameScene: CCScene {
 	// MARK: - Private Objects
 	private let screenSize:CGSize = CCDirector.sharedDirector().viewSize()
     private var physicsWorld:CCPhysicsNode = CCPhysicsNode()
+    
     private var deadLine:DeadLine = DeadLine()
     private var player:CCSprite = CCSprite(imageNamed: "player-ipadhd.png")
-    private var pirataPerneta:CCSprite = PirataPerneta()
-    private var pirataPeixe:CCSprite = PirataPeixe()
+    
     private var canPlay:Bool = true
     private var isTouching:Bool = false
+    private var delay:CCTime = 5
 	
 	// MARK: - Life Cycle
 	override init() {
@@ -34,6 +35,8 @@ class GameScene: CCScene {
 	override func onEnter() {
 		// Chamado apos o init quando entra no director
 		super.onEnter()
+        
+        DelayHelper.sharedInstance.callFunc("createPirates", onTarget: self, withDelay: 3.0)
 	}
 
 	// Tick baseado no FPS
@@ -60,50 +63,43 @@ class GameScene: CCScene {
         //LAP - Put the dead line
         self.deadLine.anchorPoint = CGPointMake(0.5, 0.5)
         self.deadLine.position = CGPointMake(10, 10)
-        //self.deadLine.scale = 1.0
         self.physicsWorld.addChild(self.deadLine, z:ObjectsLayers.Player.rawValue)
         
+        //LAP - Configura o herei na tela
         self.player.anchorPoint = CGPointMake(0.5, 0.5)
         self.player.position = CGPointMake(80, self.screenSize.height/2)
-        //self.player.scale = 2.5
         self.physicsWorld.addChild(self.player, z:ObjectsLayers.Player.rawValue)
-        
-        self.pirataPerneta.anchorPoint = CGPointMake(0.5, 0.5)
-        self.pirataPerneta.position = CGPointMake(self.screenSize.width/2 , self.screenSize.height/2)
-        self.physicsWorld.addChild(self.pirataPerneta, z:ObjectsLayers.Player.rawValue)
-        
-        self.pirataPeixe.anchorPoint = CGPointMake(0.5, 0.5)
-        self.pirataPeixe.position = CGPointMake(self.screenSize.width/2 + 100, self.screenSize.height/2 + 100)
-        self.physicsWorld.addChild(self.pirataPeixe, z:ObjectsLayers.Player.rawValue)
     }
     
     func createLabels(){
         
-        let score1:CCLabelTTF = CCLabelTTF(string: "Score: ", fontName: "Verdana", fontSize: 25.0)
+        let score1:CCLabelTTF = CCLabelTTF(string: "Score: ", fontName: "Times New Roman", fontSize: 25.0)
         score1.color = CCColor.brownColor()
         score1.position = CGPointMake(self.screenSize.width/2, self.screenSize.height - 10)
         score1.anchorPoint = CGPointMake(1.0, 1.0)
         self.addChild(score1)
         
-        let score2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Verdana", fontSize: 25.0)
+        let score2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Times New Roman", fontSize: 25.0)
         score2.color = CCColor.brownColor()
         score2.position = CGPointMake(score1.position.x + 50, score1.position.y)
         score2.anchorPoint = CGPointMake(1.0, 1.0)
         self.addChild(score2)
         
         // Back button
-        let backButton:CCButton = CCButton(title: "[ Quit ]", fontName: "Verdana-Bold", fontSize: 28.0)
+        let backButton:CCButton = CCButton(title: "[ Quit ]", fontName: "Times New Roman-Bold", fontSize: 28.0)
         backButton.position = CGPointMake(self.screenSize.width - 10, self.screenSize.height)
         backButton.anchorPoint = CGPointMake(1.0, 1.0)
         backButton.zoomWhenHighlighted = false
+        backButton.color = CCColor.brownColor()
         backButton.block = {_ in StateMachine.sharedInstance.changeScene(StateMachineScenes.HomeScene, isFade:true)}
         self.addChild(backButton)
         
         // Pause button
-        let pauseButton:CCButton = CCButton(title: "[ Pause ]", fontName: "Verdana-Bold", fontSize: 28.0)
-        pauseButton.position = CGPointMake(backButton.position.x - 125 , backButton.position.y)
+        let pauseButton:CCButton = CCButton(title: "[ Pause ]", fontName: "Times New Roman-Bold", fontSize: 28.0)
+        pauseButton.position = CGPointMake(backButton.position.x - 100 , backButton.position.y)
         pauseButton.anchorPoint = CGPointMake(1.0, 1.0)
         pauseButton.zoomWhenHighlighted = false
+        pauseButton.color = CCColor.brownColor()
         pauseButton.block = {_ in StateMachine.sharedInstance.changeScene(StateMachineScenes.HomeScene, isFade:true)}
         self.addChild(pauseButton)
     }
@@ -135,6 +131,41 @@ class GameScene: CCScene {
         
         // Solta o som do disparo
         SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXBTap)
+    }
+    
+    func createPirates(){
+        //LAP - 70% - Pirata Perneta; 30% - Pirata Peixe
+        var pirata:CCSprite = ((arc4random_uniform(10) < 7) ? PirataPerneta() : PirataPeixe())
+        
+        //LAP - Sorteia a posicao Y inicial
+        let minScreenY:CGFloat = 147
+        let maxScreenY:UInt32 = UInt32(568 - 147)
+        var yPosition:CGFloat = minScreenY + CGFloat(arc4random_uniform(maxScreenY))
+        
+        //LAP - Configura a posicao inicial
+        pirata.anchorPoint = CGPointMake(0.5, 0.5)
+        pirata.position = CGPointMake(self.screenSize.width, yPosition)
+        self.physicsWorld.addChild(pirata, z:ObjectsLayers.Player.rawValue)
+        
+        let pirateSpeed:CCTime = CCTime((pirata.isKindOfClass(PirataPerneta) ? PirataPerneta().speed : PirataPeixe().speed))
+        
+        pirata.runAction(
+            CCActionSequence.actionOne(
+                CCActionMoveTo.actionWithDuration(pirateSpeed,
+                    position:CGPointMake(0, yPosition)) as! CCActionFiniteTime,
+            two: CCActionCallBlock.actionWithBlock({ _ in
+                pirata.removeFromParentAndCleanup(true)
+        }) as! CCActionFiniteTime) as! CCAction)
+        
+        DelayHelper.sharedInstance.callFunc("createPirates", onTarget: self, withDelay: self.delay)
+    }
+    
+    func createParticleAtPosition(aPosition:CGPoint) {
+        // Config File
+//        var particleFile:CCParticleSystem = CCParticleSystem(file: "ShipBlow.plist")
+//        particleFile.position = aPosition
+//        particleFile.autoRemoveOnFinish = true
+//        self.addChild(particleFile, z:ObjectsLayers.Player.rawValue)
     }
 
 	// MARK: - Public Methods

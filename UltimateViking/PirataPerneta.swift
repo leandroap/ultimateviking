@@ -9,6 +9,9 @@
 // MARK: - Class Definition
 class PirataPerneta : CCSprite {
     // MARK: - Public Objects
+    var life:CGFloat = 3
+    var speed:CGFloat = 6
+    var gameSceneRef:GameScene?
     
     // MARK: - Private Objects
     var actualPirateFrame:Int = 0;
@@ -25,7 +28,7 @@ class PirataPerneta : CCSprite {
         let ccFrameName1:CCSpriteFrame = CCSpriteFrame.frameWithImageNamed("Pirata 10001.png") as! CCSpriteFrame
         let pirateOneLegSprite:CCSprite = CCSprite.spriteWithSpriteFrame(ccFrameName1) as! CCSprite
         
-        self.physicsBody = CCPhysicsBody(rect: CGRectMake(0, 0, self.contentSize.width, self.contentSize.height), cornerRadius: 0.0)
+        self.physicsBody = CCPhysicsBody(rect: CGRectMake(0, 0, pirateOneLegSprite.contentSize.width, pirateOneLegSprite.contentSize.height), cornerRadius: 0.0)
         self.physicsBody.type = CCPhysicsBodyType.Kinematic
         self.physicsBody.friction = 1.0
         self.physicsBody.elasticity = 0.1

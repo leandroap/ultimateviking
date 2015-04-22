@@ -23,7 +23,7 @@ class DeadLine : CCSprite {
         // Configuracoes default
         self.deadLine.scale = 2.0
         
-        self.physicsBody = CCPhysicsBody(rect: CGRectMake(0, 0, self.contentSize.width, self.contentSize.height), cornerRadius: 0.0)
+        self.physicsBody = CCPhysicsBody(rect: CGRectMake(0, 0, self.deadLine.contentSize.width, self.deadLine.contentSize.height), cornerRadius: 0.0)
         self.physicsBody.type = CCPhysicsBodyType.Kinematic
         self.physicsBody.friction = 1.0
         self.physicsBody.elasticity = 0.1
