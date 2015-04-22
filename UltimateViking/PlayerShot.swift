@@ -9,6 +9,7 @@
 // MARK: - Class Definition
 class PlayerShot: CCSprite {
     // MARK: - Public Objects
+    var damage:CGFloat = 4
     
     // MARK: - Private Objects
     

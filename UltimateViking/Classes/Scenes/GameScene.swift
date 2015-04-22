@@ -20,7 +20,10 @@ class GameScene: CCScene {
     
     private var canPlay:Bool = true
     private var isTouching:Bool = false
-    private var delay:CCTime = 5
+    private var delay:CCTime = 4
+    
+    private var lblScore2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Times New Roman", fontSize: 25.0)
+    private var score:CGFloat = 0
 	
 	// MARK: - Life Cycle
 	override init() {
@@ -73,17 +76,16 @@ class GameScene: CCScene {
     
     func createLabels(){
         
-        let score1:CCLabelTTF = CCLabelTTF(string: "Score: ", fontName: "Times New Roman", fontSize: 25.0)
-        score1.color = CCColor.brownColor()
-        score1.position = CGPointMake(self.screenSize.width/2, self.screenSize.height - 10)
-        score1.anchorPoint = CGPointMake(1.0, 1.0)
-        self.addChild(score1)
+        let lblScore1:CCLabelTTF = CCLabelTTF(string: "Score: ", fontName: "Times New Roman", fontSize: 25.0)
+        lblScore1.color = CCColor.brownColor()
+        lblScore1.position = CGPointMake(self.screenSize.width/2, self.screenSize.height - 10)
+        lblScore1.anchorPoint = CGPointMake(1.0, 1.0)
+        self.addChild(lblScore1)
         
-        let score2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Times New Roman", fontSize: 25.0)
-        score2.color = CCColor.brownColor()
-        score2.position = CGPointMake(score1.position.x + 50, score1.position.y)
-        score2.anchorPoint = CGPointMake(1.0, 1.0)
-        self.addChild(score2)
+        self.lblScore2.color = CCColor.brownColor()
+        self.lblScore2.position = CGPointMake(lblScore1.position.x + 50, lblScore1.position.y)
+        self.lblScore2.anchorPoint = CGPointMake(1.0, 1.0)
+        self.addChild(self.lblScore2)
         
         // Back button
         let backButton:CCButton = CCButton(title: "[ Quit ]", fontName: "Times New Roman-Bold", fontSize: 28.0)
@@ -167,10 +169,67 @@ class GameScene: CCScene {
 //        particleFile.autoRemoveOnFinish = true
 //        self.addChild(particleFile, z:ObjectsLayers.Player.rawValue)
     }
+    
+    func updateScoreAndDelay(hp:CGFloat){
+        self.score += hp
+        self.lblScore2.string = "\(self.score)"
+        
+        let resto:Int = Int(self.score % 50) as Int
+        if (resto==0){
+            self.delay--
+        }
+    }
 
 	// MARK: - Public Methods
 	
 	// MARK: - Delegates/Datasources
+    // ======= Validacao para colisoes entre o pirata perneta e os machados de agnar
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, PirataPerneta aPirate:PirataPerneta!, PlayerShot aPlayerShot:PlayerShot!) -> Bool {
+        aPirate.life -= aPlayerShot.damage
+        
+        if (aPirate.life <= 0) {
+            self.updateScoreAndDelay(aPirate.hp)
+            SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXPuf)
+            //self.createParticleAtPosition(aPirate.position)
+            aPirate.removeFromParentAndCleanup(true)
+        }
+        
+        // Remove o disparo
+        aPlayerShot.removeFromParentAndCleanup(true)
+        
+        return true
+    }
+  
+    // ======= Validacao para colisoes entre o pirata peixe e os machados de agnar
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, PirataPeixe aPirate:PirataPeixe!, PlayerShot aPlayerShot:PlayerShot!) -> Bool {
+        aPirate.life -= aPlayerShot.damage
+        
+        if (aPirate.life <= 0) {
+            self.updateScoreAndDelay(aPirate.hp)
+            SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXPuf)
+            //self.createParticleAtPosition(aPirate.position)
+            aPirate.removeFromParentAndCleanup(true)
+        }
+        
+        // Remove o disparo
+        aPlayerShot.removeFromParentAndCleanup(true)
+        
+        return true
+    }
+    
+    // ======= Validacao para colisoes entre o pirata perneta e os machados de agnar
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, DeadLine aDeadLine:DeadLine!, PirataPeixe aPirata:PirataPeixe!) -> Bool {
+        aDeadLine.newStrike()
+        
+        return true
+    }
+    
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, DeadLine aDeadLine:DeadLine!, PirataPerneta aPirata:PirataPerneta!) -> Bool {
+        aDeadLine.newStrike()
+        
+        return true
+    }
+    
     override func touchBegan(touch: UITouch!, withEvent event: UIEvent!) {
         if (self.canPlay) {
             self.isTouching = true
