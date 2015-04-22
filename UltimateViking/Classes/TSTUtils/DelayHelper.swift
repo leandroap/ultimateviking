@@ -32,8 +32,8 @@ class DelayHelper {
 	func callFunc(aFunc:Selector, onTarget:AnyObject, withDelay:CCTime) {
 		// Monta o metodo com o delay informado
 		let delayAction:CCActionSequence = CCActionSequence(
-											one:(CCActionDelay.actionWithDuration(withDelay) as CCActionFiniteTime),
-											two:(CCActionCallFunc.actionWithTarget(onTarget, selector:aFunc) as CCActionFiniteTime))
+											one:(CCActionDelay.actionWithDuration(withDelay) as! CCActionFiniteTime),
+											two:(CCActionCallFunc.actionWithTarget(onTarget, selector:aFunc) as! CCActionFiniteTime))
 
 		// Invoca pelo director
 		CCDirector.sharedDirector().actionManager.addAction(delayAction, target:self, paused:false)
@@ -42,8 +42,8 @@ class DelayHelper {
 	func callBlock(aBlock:(() -> Void), withDelay:CCTime) {
 		// Monta o bloco com o delay informado
 		let delayAction:CCActionSequence = CCActionSequence(
-			one:(CCActionDelay.actionWithDuration(withDelay) as CCActionFiniteTime),
-			two:(CCActionCallBlock.actionWithBlock(aBlock) as CCActionFiniteTime))
+			one:(CCActionDelay.actionWithDuration(withDelay) as! CCActionFiniteTime),
+			two:(CCActionCallBlock.actionWithBlock(aBlock) as! CCActionFiniteTime))
 
 		// Invoca pelo director
 		CCDirector.sharedDirector().actionManager.addAction(delayAction, target:self, paused:false)
