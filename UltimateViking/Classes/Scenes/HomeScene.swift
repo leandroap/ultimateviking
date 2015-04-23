@@ -49,7 +49,7 @@ class HomeScene : CCScene {
         let bg2:CCSprite = CCSprite(imageNamed: "player-ipadhd.png")
         bg2.position = CGPointMake(150, self.screenSize.height/2.0 - 50)
         bg2.anchorPoint = CGPointMake(0.5, 0.5)
-        bg2.scale = 2.5
+        bg2.scale = 2.0
         self.addChild(bg2)
         
         let score1:CCLabelTTF = CCLabelTTF(string: "Best Score: ", fontName: "Times New Roman", fontSize: 50.0)
@@ -70,7 +70,7 @@ class HomeScene : CCScene {
         let pirateOneLegSprite:CCSprite = CCSprite.spriteWithSpriteFrame(ccFrameName1) as! CCSprite
         pirateOneLegSprite.position = CGPointMake(self.screenSize.width - 140, self.screenSize.height - 275)
         pirateOneLegSprite.anchorPoint = CGPointMake(0.5, 0.5)
-        pirateOneLegSprite.scale = 2.5
+        pirateOneLegSprite.scale = 2.0
         self.addChild(pirateOneLegSprite)
 
         CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPeixe-ipadhd.plist",
@@ -79,7 +79,7 @@ class HomeScene : CCScene {
         let pirateFishSprite:CCSprite = CCSprite.spriteWithSpriteFrame(ccFrameName2) as! CCSprite
         pirateFishSprite.position = CGPointMake(self.screenSize.width - 220, 150)
         pirateFishSprite.anchorPoint = CGPointMake(0.5, 0.5)
-        pirateFishSprite.scale = 2.5
+        pirateFishSprite.scale = 2.0
         self.addChild(pirateFishSprite)
         
         let infoButton:CCButton = CCButton(title:"", spriteFrame:CCSprite.spriteWithImageNamed("information.png").spriteFrame)

@@ -264,6 +264,7 @@
 		9CDBB4AD1ADF75FF00A9BABC /* letterX.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB4931ADF75FF00A9BABC /* letterX.png */; };
 		9CDBB4AE1ADF75FF00A9BABC /* letterY.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB4941ADF75FF00A9BABC /* letterY.png */; };
 		9CDBB4AF1ADF75FF00A9BABC /* letterZ.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB4951ADF75FF00A9BABC /* letterZ.png */; };
+		9CF3ED8C1AE8A44700C7A595 /* fire-ipadhd.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9CF3ED8B1AE8A44700C7A595 /* fire-ipadhd.plist */; };
 		9CFAB69E1AE175A00066307C /* SceneObjectsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CFAB69D1AE175A00066307C /* SceneObjectsHelper.swift */; };
 /* End PBXBuildFile section */
 
@@ -732,6 +733,7 @@
 		9CDBB4931ADF75FF00A9BABC /* letterX.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = letterX.png; sourceTree = "<group>"; };
 		9CDBB4941ADF75FF00A9BABC /* letterY.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = letterY.png; sourceTree = "<group>"; };
 		9CDBB4951ADF75FF00A9BABC /* letterZ.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = letterZ.png; sourceTree = "<group>"; };
+		9CF3ED8B1AE8A44700C7A595 /* fire-ipadhd.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "fire-ipadhd.plist"; sourceTree = "<group>"; };
 		9CFAB69D1AE175A00066307C /* SceneObjectsHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SceneObjectsHelper.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -1615,6 +1617,7 @@
 		9C0D6EC11ADC2C1800387DB8 /* HD */ = {
 			isa = PBXGroup;
 			children = (
+				9CF3ED8B1AE8A44700C7A595 /* fire-ipadhd.plist */,
 				9C0D6EC21ADC2C1800387DB8 /* bgCenario-ipadhd.png */,
 				9C0D6EC31ADC2C1800387DB8 /* energiaAmarela-ipadhd.png */,
 				9C0D6EC41ADC2C1800387DB8 /* energiaVerde-ipadhd.png */,
@@ -1790,6 +1793,7 @@
 				9C0D6EDD1ADC2C1800387DB8 /* energiaVerde-ipadhd.png in Resources */,
 				1226621019F00CD6001FE3B9 /* fire.png in Resources */,
 				9C0D6EEB1ADC2C1800387DB8 /* fire-ipad.png in Resources */,
+				9CF3ED8C1AE8A44700C7A595 /* fire-ipadhd.plist in Resources */,
 				9C0D6EE11ADC2C1800387DB8 /* PirataPeixe-ipadhd.png in Resources */,
 				1255545119C0D90600EC663C /* Default.png in Resources */,
 				9CDBB4A51ADF75FF00A9BABC /* letterP.png in Resources */,

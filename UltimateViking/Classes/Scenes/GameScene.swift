@@ -14,12 +14,17 @@ class GameScene: CCScene {
 	// MARK: - Private Objects
 	private let screenSize:CGSize = CCDirector.sharedDirector().viewSize()
     private var physicsWorld:CCPhysicsNode = CCPhysicsNode()
+    
     private var deadLine:DeadLine = DeadLine()
     private var player:CCSprite = CCSprite(imageNamed: "player-ipadhd.png")
-    private var pirataPerneta:CCSprite = PirataPerneta()
-    private var pirataPeixe:CCSprite = PirataPeixe()
+    
     private var canPlay:Bool = true
     private var isTouching:Bool = false
+    private var delay:CCTime = 4
+    
+    private var lblScore2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Times New Roman", fontSize: 25.0)
+    private var score:CGFloat = 0
+    private var levelTarget:CGFloat = 50
 	
 	// MARK: - Life Cycle
 	override init() {
@@ -34,6 +39,8 @@ class GameScene: CCScene {
 	override func onEnter() {
 		// Chamado apos o init quando entra no director
 		super.onEnter()
+        
+        DelayHelper.sharedInstance.callFunc("createPirates", onTarget: self, withDelay: 3.0)
 	}
 
 	// Tick baseado no FPS
@@ -52,7 +59,6 @@ class GameScene: CCScene {
         let bg1:CCSprite = CCSprite(imageNamed: "bgCenario-ipadhd.png")
         bg1.position = CGPointMake(0, 0)
         bg1.anchorPoint = CGPointMake(0, 0)
-        //bg1.scale = 0.5
         self.physicsWorld.addChild(bg1, z:ObjectsLayers.Background.rawValue)
         
         self.createLabels()
@@ -60,50 +66,43 @@ class GameScene: CCScene {
         //LAP - Put the dead line
         self.deadLine.anchorPoint = CGPointMake(0.5, 0.5)
         self.deadLine.position = CGPointMake(10, 10)
-        //self.deadLine.scale = 1.0
+        self.deadLine.gameSceneRef = self //LAP - Envia referencia para chamar o game over
         self.physicsWorld.addChild(self.deadLine, z:ObjectsLayers.Player.rawValue)
         
+        //LAP - Configura o herei na tela
         self.player.anchorPoint = CGPointMake(0.5, 0.5)
         self.player.position = CGPointMake(80, self.screenSize.height/2)
-        //self.player.scale = 2.5
         self.physicsWorld.addChild(self.player, z:ObjectsLayers.Player.rawValue)
-        
-        self.pirataPerneta.anchorPoint = CGPointMake(0.5, 0.5)
-        self.pirataPerneta.position = CGPointMake(self.screenSize.width/2 , self.screenSize.height/2)
-        self.physicsWorld.addChild(self.pirataPerneta, z:ObjectsLayers.Player.rawValue)
-        
-        self.pirataPeixe.anchorPoint = CGPointMake(0.5, 0.5)
-        self.pirataPeixe.position = CGPointMake(self.screenSize.width/2 + 100, self.screenSize.height/2 + 100)
-        self.physicsWorld.addChild(self.pirataPeixe, z:ObjectsLayers.Player.rawValue)
     }
     
     func createLabels(){
         
-        let score1:CCLabelTTF = CCLabelTTF(string: "Score: ", fontName: "Verdana", fontSize: 25.0)
-        score1.color = CCColor.brownColor()
-        score1.position = CGPointMake(self.screenSize.width/2, self.screenSize.height - 10)
-        score1.anchorPoint = CGPointMake(1.0, 1.0)
-        self.addChild(score1)
+        let lblScore1:CCLabelTTF = CCLabelTTF(string: "Score: ", fontName: "Times New Roman", fontSize: 28.0)
+        lblScore1.color = CCColor.brownColor()
+        lblScore1.position = CGPointMake(self.screenSize.width/2, self.screenSize.height - 10)
+        lblScore1.anchorPoint = CGPointMake(1.0, 1.0)
+        self.addChild(lblScore1)
         
-        let score2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Verdana", fontSize: 25.0)
-        score2.color = CCColor.brownColor()
-        score2.position = CGPointMake(score1.position.x + 50, score1.position.y)
-        score2.anchorPoint = CGPointMake(1.0, 1.0)
-        self.addChild(score2)
+        self.lblScore2.color = CCColor.brownColor()
+        self.lblScore2.position = CGPointMake(lblScore1.position.x + 25, lblScore1.position.y)
+        self.lblScore2.anchorPoint = CGPointMake(1.0, 1.0)
+        self.addChild(self.lblScore2)
         
         // Back button
-        let backButton:CCButton = CCButton(title: "[ Quit ]", fontName: "Verdana-Bold", fontSize: 28.0)
-        backButton.position = CGPointMake(self.screenSize.width - 10, self.screenSize.height)
+        let backButton:CCButton = CCButton(title: "[ Quit ]", fontName: "Times New Roman-Bold", fontSize: 28.0)
+        backButton.position = CGPointMake(self.screenSize.width - 30, self.screenSize.height - 10)
         backButton.anchorPoint = CGPointMake(1.0, 1.0)
         backButton.zoomWhenHighlighted = false
+        backButton.color = CCColor.brownColor()
         backButton.block = {_ in StateMachine.sharedInstance.changeScene(StateMachineScenes.HomeScene, isFade:true)}
         self.addChild(backButton)
         
         // Pause button
-        let pauseButton:CCButton = CCButton(title: "[ Pause ]", fontName: "Verdana-Bold", fontSize: 28.0)
-        pauseButton.position = CGPointMake(backButton.position.x - 125 , backButton.position.y)
+        let pauseButton:CCButton = CCButton(title: "[ Pause ]", fontName: "Times New Roman-Bold", fontSize: 28.0)
+        pauseButton.position = CGPointMake(backButton.position.x - 100 , backButton.position.y)
         pauseButton.anchorPoint = CGPointMake(1.0, 1.0)
         pauseButton.zoomWhenHighlighted = false
+        pauseButton.color = CCColor.brownColor()
         pauseButton.block = {_ in StateMachine.sharedInstance.changeScene(StateMachineScenes.HomeScene, isFade:true)}
         self.addChild(pauseButton)
     }
@@ -113,17 +112,9 @@ class GameScene: CCScene {
         shot.anchorPoint = CGPointMake(0.5, 0.5)
         shot.position = self.player.position
         
-//        shot.runAction(
-//            CCActionSequence.actionOne(
-//                CCActionMoveBy.actionWithDuration(0.8, position: shotTarget)
-//                    as! CCActionFiniteTime, two: CCActionCallBlock.actionWithBlock({ () -> Void in
-//            shot.removeFromParentAndCleanup(true)
-//        }) as! CCActionFiniteTime) as! CCAction)
-        
-        
-        //let action = CCActionMoveTo(duration: 0.5, position: shotTarget)
-        let actionRotate = CCActionRotateTo(duration: 0.2)
-        shot.runAction(actionRotate)
+        let rotate:CCAction = CCActionRepeatForever.actionWithAction(
+            CCActionRotateBy.actionWithDuration(0.2, angle: 180) as! CCActionInterval) as! CCAction
+        shot.runAction(rotate)
         
         shot.runAction(CCActionSequence.actionOne(
             CCActionMoveTo.actionWithDuration(1.0, position:shotTarget) as! CCActionFiniteTime,
@@ -136,10 +127,136 @@ class GameScene: CCScene {
         // Solta o som do disparo
         SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXBTap)
     }
+    
+    func createPirates(){
+        if (!self.canPlay){
+            return
+        }
+        
+        //LAP - 70% - Pirata Perneta; 30% - Pirata Peixe
+        var pirata:CCSprite = ((arc4random_uniform(10) < 7) ? PirataPerneta() : PirataPeixe())
+        
+        //LAP - Sorteia a posicao Y inicial
+        let minScreenY:CGFloat = 147
+        let maxScreenY:UInt32 = UInt32(568 - 147)
+        var yPosition:CGFloat = minScreenY + CGFloat(arc4random_uniform(maxScreenY))
+        
+        //LAP - Configura a posicao inicial
+        pirata.anchorPoint = CGPointMake(0.5, 0.5)
+        pirata.position = CGPointMake(self.screenSize.width, yPosition)
+        self.physicsWorld.addChild(pirata, z:ObjectsLayers.Player.rawValue)
+        
+        let pirateSpeed:CCTime = CCTime((pirata.isKindOfClass(PirataPerneta) ? PirataPerneta().speed : PirataPeixe().speed))
+        
+        pirata.runAction(
+            CCActionSequence.actionOne(
+                CCActionMoveTo.actionWithDuration(pirateSpeed,
+                    position:CGPointMake(0, yPosition)) as! CCActionFiniteTime,
+            two: CCActionCallBlock.actionWithBlock({ _ in
+                pirata.removeFromParentAndCleanup(true)
+        }) as! CCActionFiniteTime) as! CCAction)
+        
+        DelayHelper.sharedInstance.callFunc("createPirates", onTarget: self, withDelay: self.delay)
+    }
+    
+    func createParticleAtPosition(aPosition:CGPoint) {
+        // Config File
+        var particleFile:CCParticleSystem = CCParticleSystem(file: "fire-ipadhd.plist")
+        particleFile.position = aPosition
+        particleFile.autoRemoveOnFinish = true
+        self.addChild(particleFile, z:ObjectsLayers.Player.rawValue)
+    }
+    
+    func updateScoreAndDelay(hp:CGFloat){
+        self.score += hp
+        self.lblScore2.string = "\(Int(self.score))"
+        
+        let resto = self.score - self.levelTarget
+        
+        if (resto >= 0){
+            self.levelTarget += CGFloat(50)
+            
+            if (self.delay >= 1){
+                self.delay -= 0.5
+            } else if (self.delay >= 0.1){
+                self.delay -= 0.1
+            }
+            
+        }
+    }
+    
+    func doGameOver(){
+        self.canPlay = false
+        
+        let gameOver:CCSprite = CCSprite(imageNamed: "textGameOver.png")
+        gameOver.position = CGPointMake(self.screenSize.width/2, self.screenSize.height/2)
+        gameOver.anchorPoint = CGPointMake(0.5, 0.5)
+        gameOver.scale = 1
+        self.addChild(gameOver)
+        
+        let replayButton:CCButton = CCButton(title: "[ Try Again ]", fontName: "Times New Roman-Bold", fontSize: 48.0)
+        replayButton.position = CGPointMake(self.screenSize.width/2, gameOver.position.y - 125)
+        replayButton.anchorPoint = CGPointMake(0.5, 0.5)
+        replayButton.zoomWhenHighlighted = false
+        replayButton.color = CCColor.brownColor()
+        replayButton.block = {_ in
+            StateMachine.sharedInstance.changeScene(StateMachineScenes.GameScene, isFade:true)}
+        self.addChild(replayButton)
+        
+    }
 
 	// MARK: - Public Methods
 	
 	// MARK: - Delegates/Datasources
+    // ======= Validacao para colisoes entre o pirata perneta e os machados de agnar
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, PirataPerneta aPirate:PirataPerneta!, PlayerShot aPlayerShot:PlayerShot!) -> Bool {
+        aPirate.life -= aPlayerShot.damage
+        
+        if (aPirate.life <= 0) {
+            self.updateScoreAndDelay(aPirate.hp)
+            SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXPuf)
+            self.createParticleAtPosition(aPirate.position)
+            aPirate.removeFromParentAndCleanup(true)
+        }
+        
+        // Remove o disparo
+        aPlayerShot.removeFromParentAndCleanup(true)
+        
+        return true
+    }
+  
+    // ======= Validacao para colisoes entre o pirata peixe e os machados de agnar
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, PirataPeixe aPirate:PirataPeixe!, PlayerShot aPlayerShot:PlayerShot!) -> Bool {
+        aPirate.life -= aPlayerShot.damage
+        
+        if (aPirate.life <= 0) {
+            self.updateScoreAndDelay(aPirate.hp)
+            SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXPuf)
+            self.createParticleAtPosition(aPirate.position)
+            aPirate.removeFromParentAndCleanup(true)
+        }
+        
+        // Remove o disparo
+        aPlayerShot.removeFromParentAndCleanup(true)
+        
+        return true
+    }
+    
+    // ======= Validacao para colisoes entre o pirata perneta e os machados de agnar
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, DeadLine aDeadLine:DeadLine!, PirataPeixe aPirata:PirataPeixe!) -> Bool {
+        if(self.canPlay){
+            aDeadLine.newStrike()
+        }
+        return true
+    }
+    
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, DeadLine aDeadLine:DeadLine!, PirataPerneta aPirata:PirataPerneta!) -> Bool {
+        if(self.canPlay){
+            aDeadLine.newStrike()
+        }
+        return true
+    }
+    
     override func touchBegan(touch: UITouch!, withEvent event: UIEvent!) {
         if (self.canPlay) {
             self.isTouching = true
@@ -151,7 +268,6 @@ class GameScene: CCScene {
     override func touchMoved(touch: UITouch!, withEvent event: UIEvent!) {
         if (self.canPlay && self.isTouching) {
             let locationInView:CGPoint = CCDirector.sharedDirector().convertTouchToGL(touch)
-            //self.heroShip.position = locationInView
         }
     }
     

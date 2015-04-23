@@ -11,6 +11,7 @@ import Foundation
 // MARK: - Class Definition
 class DeadLine : CCSprite {
     // MARK: - Public Objects
+    var gameSceneRef:GameScene?
     
     // MARK: - Private Objects
     var actualStrikeFrame:Int = 0;
@@ -23,7 +24,7 @@ class DeadLine : CCSprite {
         // Configuracoes default
         self.deadLine.scale = 2.0
         
-        self.physicsBody = CCPhysicsBody(rect: CGRectMake(0, 0, self.contentSize.width, self.contentSize.height), cornerRadius: 0.0)
+        self.physicsBody = CCPhysicsBody(rect: CGRectMake(0, 0, self.deadLine.contentSize.width, self.deadLine.contentSize.height), cornerRadius: 0.0)
         self.physicsBody.type = CCPhysicsBodyType.Kinematic
         self.physicsBody.friction = 1.0
         self.physicsBody.elasticity = 0.1
@@ -77,7 +78,10 @@ class DeadLine : CCSprite {
             case 0: frame="energiaVerde-ipadhd.png"; break;
             case 1: frame="energiaAmarela-ipadhd.png"; break;
             case 2: frame="energiaVermelha-ipadhd.png"; break;
-            case 3: frame="energiaVermelha-ipadhd.png"; break;
+            case 3:
+                frame="energiaVermelha-ipadhd.png";
+                self.gameSceneRef!.doGameOver();
+                break;
             default:frame="energiaVerde-ipadhd.png"; break;
         }
         
