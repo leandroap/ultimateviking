@@ -58,9 +58,15 @@ class HomeScene : CCScene {
         score1.anchorPoint = CGPointMake(0.5, 0.5)
         self.addChild(score1)
         
-        let score2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Times New Roman", fontSize: 50.0)
+        var score:Int = 0
+        
+        if (NSUserDefaults.standardUserDefaults().objectForKey("KeyBestScore") != nil) {
+            score = NSUserDefaults.standardUserDefaults().integerForKey("KeyBestScore")
+        }
+        
+        let score2:CCLabelTTF = CCLabelTTF(string: "\(score)", fontName: "Times New Roman", fontSize: 50.0)
         score2.color = CCColor.brownColor()
-        score2.position = CGPointMake(score1.position.x + score1.dimensions.width + 130, score1.position.y)
+        score2.position = CGPointMake(score1.position.x + 150, score1.position.y)
         score2.anchorPoint = CGPointMake(0.5, 0.5)
         self.addChild(score2)
         

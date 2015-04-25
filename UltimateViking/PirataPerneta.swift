@@ -9,8 +9,8 @@
 // MARK: - Class Definition
 class PirataPerneta : CCSprite {
     // MARK: - Public Objects
-    var life:CGFloat = 7
-    let hp:CGFloat = 3
+    var life:Int = 7
+    let hp:Int = 3
     var speed:CGFloat = 6
     var gameSceneRef:GameScene?
     
