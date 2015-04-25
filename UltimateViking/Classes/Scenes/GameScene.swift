@@ -20,11 +20,14 @@ class GameScene: CCScene {
     
     private var canPlay:Bool = true
     private var isTouching:Bool = false
-    private var delay:CCTime = 4
+    private var delay:CCTime = 3
+    private var isPaused:Bool = false
     
     private var lblScore2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Times New Roman", fontSize: 25.0)
-    private var score:CGFloat = 0
-    private var levelTarget:CGFloat = 50
+    private var score:Int = 0
+    private var levelTarget:Int = 50
+    
+    private let resumeButton:CCButton = CCButton(title: "", spriteFrame:CCSprite.spriteWithImageNamed("return.png").spriteFrame)
 	
 	// MARK: - Life Cycle
 	override init() {
@@ -84,7 +87,7 @@ class GameScene: CCScene {
         self.addChild(lblScore1)
         
         self.lblScore2.color = CCColor.brownColor()
-        self.lblScore2.position = CGPointMake(lblScore1.position.x + 25, lblScore1.position.y)
+        self.lblScore2.position = CGPointMake(lblScore1.position.x + 50, lblScore1.position.y)
         self.lblScore2.anchorPoint = CGPointMake(1.0, 1.0)
         self.addChild(self.lblScore2)
         
@@ -103,7 +106,7 @@ class GameScene: CCScene {
         pauseButton.anchorPoint = CGPointMake(1.0, 1.0)
         pauseButton.zoomWhenHighlighted = false
         pauseButton.color = CCColor.brownColor()
-        pauseButton.block = {_ in StateMachine.sharedInstance.changeScene(StateMachineScenes.HomeScene, isFade:true)}
+        pauseButton.block = {_ in self.gamePause()}
         self.addChild(pauseButton)
     }
     
@@ -167,18 +170,18 @@ class GameScene: CCScene {
         self.addChild(particleFile, z:ObjectsLayers.Player.rawValue)
     }
     
-    func updateScoreAndDelay(hp:CGFloat){
+    func updateScoreAndDelay(hp:Int){
         self.score += hp
         self.lblScore2.string = "\(Int(self.score))"
         
         let resto = self.score - self.levelTarget
         
         if (resto >= 0){
-            self.levelTarget += CGFloat(50)
+            self.levelTarget += 50
             
             if (self.delay >= 1){
                 self.delay -= 0.5
-            } else if (self.delay >= 0.1){
+            } else if (self.delay >= 0.2){
                 self.delay -= 0.1
             }
             
@@ -188,6 +191,15 @@ class GameScene: CCScene {
     func doGameOver(){
         self.canPlay = false
         
+        // Cancela todas as acoes na cena
+        self.stopAllActions()
+        
+        // Registra o novo best score caso haja
+        let oldScore:Int = NSUserDefaults.standardUserDefaults().integerForKey("KeyBestScore")
+        if (self.score > oldScore) {
+            NSUserDefaults.standardUserDefaults().setInteger(self.score, forKey: "KeyBestScore")
+        }
+        
         let gameOver:CCSprite = CCSprite(imageNamed: "textGameOver.png")
         gameOver.position = CGPointMake(self.screenSize.width/2, self.screenSize.height/2)
         gameOver.anchorPoint = CGPointMake(0.5, 0.5)
@@ -195,7 +207,7 @@ class GameScene: CCScene {
         self.addChild(gameOver)
         
         let replayButton:CCButton = CCButton(title: "[ Try Again ]", fontName: "Times New Roman-Bold", fontSize: 48.0)
-        replayButton.position = CGPointMake(self.screenSize.width/2, gameOver.position.y - 125)
+        replayButton.position = CGPointMake(self.screenSize.width/2, gameOver.position.y - 100)
         replayButton.anchorPoint = CGPointMake(0.5, 0.5)
         replayButton.zoomWhenHighlighted = false
         replayButton.color = CCColor.brownColor()
@@ -203,6 +215,40 @@ class GameScene: CCScene {
             StateMachine.sharedInstance.changeScene(StateMachineScenes.GameScene, isFade:true)}
         self.addChild(replayButton)
         
+    }
+    
+    func gamePause(){
+        if(self.isPaused){
+            return
+        }
+        
+        self.isPaused = true
+        self.canPlay = false
+        
+        SoundPlayHelper.sharedInstance.setMusicPauseVolume()
+        
+        self.resumeButton.position = CGPointMake(self.screenSize.width/2, self.screenSize.height/1.7)
+        self.resumeButton.anchorPoint = CGPointMake(0.5, 0.5)
+        self.resumeButton.zoomWhenHighlighted = false
+        self.resumeButton.scale = 2
+        self.resumeButton.block = {_ in
+            self.gameResume()
+        }
+        
+        self.physicsWorld.addChild(resumeButton, z:10)
+
+    }
+    
+    func gameResume(){
+        self.canPlay = true
+        self.isPaused = false
+        
+        self.resumeButton.removeFromParentAndCleanup(true)
+        
+        SoundPlayHelper.sharedInstance.setMusicDefaultVolume()
+        
+        self.createPirates()
+
     }
 
 	// MARK: - Public Methods
