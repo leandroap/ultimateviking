@@ -229,6 +229,7 @@
 		9CACCC7A1AE704220096FE20 /* DeadLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CACCC791AE704220096FE20 /* DeadLine.swift */; };
 		9CACCC7C1AE7103C0096FE20 /* PirataPerneta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CACCC7B1AE7103C0096FE20 /* PirataPerneta.swift */; };
 		9CACCC7E1AE719E90096FE20 /* PirataPeixe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CACCC7D1AE719E90096FE20 /* PirataPeixe.swift */; };
+		9CC49B8B1AEC715B00AE85FD /* PowerUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC49B8A1AEC715B00AE85FD /* PowerUp.swift */; };
 		9CD7727A1AE55AC6009F70A5 /* Constantes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CD772791AE55AC6009F70A5 /* Constantes.swift */; };
 		9CDBB4511ADF583C00A9BABC /* information.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB4501ADF583C00A9BABC /* information.png */; };
 		9CDBB4531ADF60B500A9BABC /* ConfigurationScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CDBB4521ADF60B500A9BABC /* ConfigurationScene.swift */; };
@@ -698,6 +699,7 @@
 		9CACCC791AE704220096FE20 /* DeadLine.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeadLine.swift; sourceTree = "<group>"; };
 		9CACCC7B1AE7103C0096FE20 /* PirataPerneta.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PirataPerneta.swift; sourceTree = "<group>"; };
 		9CACCC7D1AE719E90096FE20 /* PirataPeixe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PirataPeixe.swift; sourceTree = "<group>"; };
+		9CC49B8A1AEC715B00AE85FD /* PowerUp.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PowerUp.swift; sourceTree = "<group>"; };
 		9CD772791AE55AC6009F70A5 /* Constantes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constantes.swift; sourceTree = "<group>"; };
 		9CDBB4501ADF583C00A9BABC /* information.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = information.png; sourceTree = "<group>"; };
 		9CDBB4521ADF60B500A9BABC /* ConfigurationScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConfigurationScene.swift; sourceTree = "<group>"; };
@@ -1660,6 +1662,7 @@
 				9CACCC791AE704220096FE20 /* DeadLine.swift */,
 				9CACCC7B1AE7103C0096FE20 /* PirataPerneta.swift */,
 				9CACCC7D1AE719E90096FE20 /* PirataPeixe.swift */,
+				9CC49B8A1AEC715B00AE85FD /* PowerUp.swift */,
 			);
 			name = Objects;
 			sourceTree = "<group>";
@@ -1892,6 +1895,7 @@
 				1293CDD419C08A26006A0E25 /* UITouch+CC.m in Sources */,
 				1293CE6E19C08A26006A0E25 /* CCButton.m in Sources */,
 				1293CD6019C08A25006A0E25 /* CCParallaxNode.m in Sources */,
+				9CC49B8B1AEC715B00AE85FD /* PowerUp.swift in Sources */,
 				1255542319C08DC000EC663C /* Main.swift in Sources */,
 				1293CDF319C08A26006A0E25 /* ccUtils.c in Sources */,
 				1293CD5019C08A25006A0E25 /* CCLayoutBox.m in Sources */,

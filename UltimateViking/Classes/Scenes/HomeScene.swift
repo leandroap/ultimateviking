@@ -66,7 +66,7 @@ class HomeScene : CCScene {
         
         let score2:CCLabelTTF = CCLabelTTF(string: "\(score)", fontName: "Times New Roman", fontSize: 50.0)
         score2.color = CCColor.brownColor()
-        score2.position = CGPointMake(score1.position.x + 150, score1.position.y)
+        score2.position = CGPointMake(score1.position.x + 175, score1.position.y)
         score2.anchorPoint = CGPointMake(0.5, 0.5)
         self.addChild(score2)
         
