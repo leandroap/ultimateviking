@@ -10,18 +10,22 @@ import Foundation
 // MARK: - Class Definition
 class GameScene: CCScene {
 	// MARK: - Public Objects
-	
+	var canPlay:Bool = true
+    var isPoweredUp:Bool = false
+    
 	// MARK: - Private Objects
 	private let screenSize:CGSize = CCDirector.sharedDirector().viewSize()
     private var physicsWorld:CCPhysicsNode = CCPhysicsNode()
     
     private var deadLine:DeadLine = DeadLine()
     private var player:CCSprite = CCSprite(imageNamed: "player-ipadhd.png")
+    private var damage:Int = 4
     
-    private var canPlay:Bool = true
+    
     private var isTouching:Bool = false
     private var delay:CCTime = 3
     private var isPaused:Bool = false
+    private var hasPowerUp = false
     
     private var lblScore2:CCLabelTTF = CCLabelTTF(string: "0", fontName: "Times New Roman", fontSize: 25.0)
     private var score:Int = 0
@@ -168,6 +172,25 @@ class GameScene: CCScene {
         particleFile.position = aPosition
         particleFile.autoRemoveOnFinish = true
         self.addChild(particleFile, z:ObjectsLayers.Player.rawValue)
+        
+        self.tryPowerUp(aPosition)
+    }
+    
+    func tryPowerUp(aPosition:CGPoint){
+        if (!(self.hasPowerUp) && (arc4random_uniform(10) == 1)){
+            var powerUp:PowerUp = PowerUp(event: "finishPowerUp", target: self)
+            powerUp.anchorPoint = CGPointMake(0.5, 0.5)
+            powerUp.position = aPosition
+            self.physicsWorld.addChild(powerUp, z:ObjectsLayers.Player.rawValue)
+            self.hasPowerUp = true
+            self.player.color = CCColor.redColor()
+        }
+    }
+    
+    func finishPowerUp(){
+        self.isPoweredUp = false
+        self.hasPowerUp = false
+        self.player.color = CCColor.whiteColor()
     }
     
     func updateScoreAndDelay(hp:Int){
@@ -179,11 +202,14 @@ class GameScene: CCScene {
         if (resto >= 0){
             self.levelTarget += 50
             
-            if (self.delay >= 1){
+            //LAP - Inicia mais uma thread
+            self.createPirates()
+            
+            /*if (self.delay >= 1){
                 self.delay -= 0.5
             } else if (self.delay >= 0.2){
                 self.delay -= 0.1
-            }
+            }*/
             
         }
     }
@@ -218,7 +244,7 @@ class GameScene: CCScene {
     }
     
     func gamePause(){
-        if(self.isPaused){
+        if(self.isPaused || !self.canPlay){
             return
         }
         
@@ -236,6 +262,8 @@ class GameScene: CCScene {
         }
         
         self.physicsWorld.addChild(resumeButton, z:10)
+        
+        CCDirector.sharedDirector().pause()
 
     }
     
@@ -247,8 +275,7 @@ class GameScene: CCScene {
         
         SoundPlayHelper.sharedInstance.setMusicDefaultVolume()
         
-        self.createPirates()
-
+        CCDirector.sharedDirector().resume()
     }
 
 	// MARK: - Public Methods
@@ -256,47 +283,55 @@ class GameScene: CCScene {
 	// MARK: - Delegates/Datasources
     // ======= Validacao para colisoes entre o pirata perneta e os machados de agnar
     func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, PirataPerneta aPirate:PirataPerneta!, PlayerShot aPlayerShot:PlayerShot!) -> Bool {
-        aPirate.life -= aPlayerShot.damage
-        
-        if (aPirate.life <= 0) {
-            self.updateScoreAndDelay(aPirate.hp)
-            SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXPuf)
-            self.createParticleAtPosition(aPirate.position)
-            aPirate.removeFromParentAndCleanup(true)
+
+        if (aPirate?.life != nil){
+            aPirate?.life -= self.damage
+            
+            if (aPirate?.life == nil || aPirate?.life <= 0) {
+                self.updateScoreAndDelay(aPirate.hp)
+                SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXPuf)
+                self.createParticleAtPosition(aPirate.position)
+                aPirate.removeFromParentAndCleanup(true)
+            }
+            
+            // Remove o disparo
+            if (aPlayerShot?.damage != nil){
+                aPlayerShot?.removeFromParentAndCleanup(true)
+            }
         }
-        
-        // Remove o disparo
-        aPlayerShot.removeFromParentAndCleanup(true)
-        
         return true
     }
   
     // ======= Validacao para colisoes entre o pirata peixe e os machados de agnar
     func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, PirataPeixe aPirate:PirataPeixe!, PlayerShot aPlayerShot:PlayerShot!) -> Bool {
-        aPirate.life -= aPlayerShot.damage
-        
-        if (aPirate.life <= 0) {
-            self.updateScoreAndDelay(aPirate.hp)
-            SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXPuf)
-            self.createParticleAtPosition(aPirate.position)
-            aPirate.removeFromParentAndCleanup(true)
+
+        if (aPirate?.life != nil){
+            aPirate?.life -= self.damage
+            
+            if (aPirate?.life == nil || aPirate?.life <= 0) {
+                self.updateScoreAndDelay(aPirate.hp)
+                SoundPlayHelper.sharedInstance.playSoundWithControl(GameMusicAndSoundFx.SoundFXPuf)
+                self.createParticleAtPosition(aPirate.position)
+                aPirate.removeFromParentAndCleanup(true)
+            }
+            
+            // Remove o disparo
+            if (aPlayerShot?.damage != nil){
+                aPlayerShot?.removeFromParentAndCleanup(true)
+            }
         }
-        
-        // Remove o disparo
-        aPlayerShot.removeFromParentAndCleanup(true)
-        
         return true
     }
     
     // ======= Validacao para colisoes entre o pirata perneta e os machados de agnar
-    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, DeadLine aDeadLine:DeadLine!, PirataPeixe aPirata:PirataPeixe!) -> Bool {
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair, DeadLine aDeadLine:DeadLine, PirataPeixe aPirata:PirataPeixe) -> Bool {
         if(self.canPlay){
             aDeadLine.newStrike()
         }
         return true
     }
     
-    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair!, DeadLine aDeadLine:DeadLine!, PirataPerneta aPirata:PirataPerneta!) -> Bool {
+    func ccPhysicsCollisionBegin(pair: CCPhysicsCollisionPair, DeadLine aDeadLine:DeadLine, PirataPerneta aPirata:PirataPerneta) -> Bool {
         if(self.canPlay){
             aDeadLine.newStrike()
         }
@@ -312,8 +347,9 @@ class GameScene: CCScene {
     }
     
     override func touchMoved(touch: UITouch!, withEvent event: UIEvent!) {
-        if (self.canPlay && self.isTouching) {
+        if (self.canPlay && self.isTouching && self.isPoweredUp) {
             let locationInView:CGPoint = CCDirector.sharedDirector().convertTouchToGL(touch)
+            self.playerDoShot(locationInView)
         }
     }
     
