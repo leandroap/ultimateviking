@@ -31,6 +31,9 @@ class GameScene: CCScene {
     private var score:Int = 0
     private var levelTarget:Int = 50
     
+    private let takeLabel:CCLabelTTF = CCLabelTTF(string: "Take the PowerUp", fontName: "Times New Roman", fontSize: 36.0)
+    private let tookLabel:CCLabelTTF = CCLabelTTF(string: "Try to keep moving...", fontName: "Times New Roman", fontSize: 36.0)
+    
     private let resumeButton:CCButton = CCButton(title: "", spriteFrame:CCSprite.spriteWithImageNamed("return.png").spriteFrame)
 	
 	// MARK: - Life Cycle
@@ -96,19 +99,21 @@ class GameScene: CCScene {
         self.addChild(self.lblScore2)
         
         // Back button
-        let backButton:CCButton = CCButton(title: "[ Quit ]", fontName: "Times New Roman-Bold", fontSize: 28.0)
-        backButton.position = CGPointMake(self.screenSize.width - 30, self.screenSize.height - 10)
+        let backButton:CCButton = CCButton(title:"", spriteFrame:CCSprite.spriteWithImageNamed("exit.png").spriteFrame)
+        backButton.position = CGPointMake(self.screenSize.width - 60, self.screenSize.height - 10)
         backButton.anchorPoint = CGPointMake(1.0, 1.0)
         backButton.zoomWhenHighlighted = false
+        backButton.scale = 0.5
         backButton.color = CCColor.brownColor()
         backButton.block = {_ in StateMachine.sharedInstance.changeScene(StateMachineScenes.HomeScene, isFade:true)}
         self.addChild(backButton)
         
         // Pause button
-        let pauseButton:CCButton = CCButton(title: "[ Pause ]", fontName: "Times New Roman-Bold", fontSize: 28.0)
-        pauseButton.position = CGPointMake(backButton.position.x - 100 , backButton.position.y)
+        let pauseButton:CCButton = CCButton(title:"", spriteFrame:CCSprite.spriteWithImageNamed("pause.png").spriteFrame)
+        pauseButton.position = CGPointMake(backButton.position.x - 70 , backButton.position.y)
         pauseButton.anchorPoint = CGPointMake(1.0, 1.0)
         pauseButton.zoomWhenHighlighted = false
+        pauseButton.scale = 0.5
         pauseButton.color = CCColor.brownColor()
         pauseButton.block = {_ in self.gamePause()}
         self.addChild(pauseButton)
@@ -117,7 +122,8 @@ class GameScene: CCScene {
     func playerDoShot(shotTarget:CGPoint) {
         let shot:PlayerShot = PlayerShot(imageNamed:"tiro-ipadhd.png")
         shot.anchorPoint = CGPointMake(0.5, 0.5)
-        shot.position = self.player.position
+        //shot.position = self.player.position
+        shot.position = CGPointMake(self.player.position.x + 50, self.player.position.y + 10)
         
         let rotate:CCAction = CCActionRepeatForever.actionWithAction(
             CCActionRotateBy.actionWithDuration(0.2, angle: 180) as! CCActionInterval) as! CCAction
@@ -181,16 +187,35 @@ class GameScene: CCScene {
             var powerUp:PowerUp = PowerUp(event: "finishPowerUp", target: self)
             powerUp.anchorPoint = CGPointMake(0.5, 0.5)
             powerUp.position = aPosition
+            powerUp.scale = 1.5
             self.physicsWorld.addChild(powerUp, z:ObjectsLayers.Player.rawValue)
             self.hasPowerUp = true
-            self.player.color = CCColor.redColor()
+            
+            self.takeLabel.color = CCColor.brownColor()
+            self.takeLabel.position = CGPointMake(self.screenSize.width/2, self.screenSize.height - 150)
+            self.takeLabel.anchorPoint = CGPointMake(0.5, 0.5)
+            self.addChild(self.takeLabel)
         }
+    }
+    
+    func tookPowerUp(){
+        self.isPoweredUp = true
+        self.player.color = CCColor.redColor()
+        
+        self.takeLabel.removeFromParentAndCleanup(true)
+        
+        self.tookLabel.color = CCColor.brownColor()
+        self.tookLabel.position = CGPointMake(self.screenSize.width/2, self.screenSize.height - 150)
+        self.tookLabel.anchorPoint = CGPointMake(0.5, 0.5)
+        self.addChild(self.tookLabel)
     }
     
     func finishPowerUp(){
         self.isPoweredUp = false
         self.hasPowerUp = false
         self.player.color = CCColor.whiteColor()
+        
+        self.tookLabel.removeFromParentAndCleanup(true)
     }
     
     func updateScoreAndDelay(hp:Int){
@@ -202,14 +227,14 @@ class GameScene: CCScene {
         if (resto >= 0){
             self.levelTarget += 50
             
-            //LAP - Inicia mais uma thread
-            self.createPirates()
-            
-            /*if (self.delay >= 1){
-                self.delay -= 0.5
-            } else if (self.delay >= 0.2){
-                self.delay -= 0.1
-            }*/
+            if (self.delay > 1){
+                self.delay -= 1
+            } else if (self.delay == 1){
+                self.delay = 4
+                
+                //LAP - Inicia mais uma thread
+                self.createPirates()
+            }
             
         }
     }
@@ -257,6 +282,7 @@ class GameScene: CCScene {
         self.resumeButton.anchorPoint = CGPointMake(0.5, 0.5)
         self.resumeButton.zoomWhenHighlighted = false
         self.resumeButton.scale = 2
+        self.resumeButton.color = CCColor.brownColor()
         self.resumeButton.block = {_ in
             self.gameResume()
         }

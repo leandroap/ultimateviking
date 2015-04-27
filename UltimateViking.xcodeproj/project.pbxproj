@@ -225,6 +225,10 @@
 		9C0D6EF61ADC2C3A00387DB8 /* MusicInGame.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 9C0D6EF31ADC2C3A00387DB8 /* MusicInGame.mp3 */; };
 		9C0D6EF71ADC2C3A00387DB8 /* SoundFXButtonTap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 9C0D6EF41ADC2C3A00387DB8 /* SoundFXButtonTap.mp3 */; };
 		9C0D6EF81ADC2C3A00387DB8 /* SoundFXPuf.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 9C0D6EF51ADC2C3A00387DB8 /* SoundFXPuf.mp3 */; };
+		9C4FD7111AEDBC6400565650 /* arrowRight.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C4FD7101AEDBC6400565650 /* arrowRight.png */; };
+		9C4FD7131AEDBC8D00565650 /* cross.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C4FD7121AEDBC8D00565650 /* cross.png */; };
+		9C4FD7151AEDBC9900565650 /* exit.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C4FD7141AEDBC9900565650 /* exit.png */; };
+		9C4FD7171AEDBCED00565650 /* pause.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C4FD7161AEDBCED00565650 /* pause.png */; };
 		9C60F75A1AE628620078334A /* PlayerShot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C60F7591AE628620078334A /* PlayerShot.swift */; };
 		9CACCC7A1AE704220096FE20 /* DeadLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CACCC791AE704220096FE20 /* DeadLine.swift */; };
 		9CACCC7C1AE7103C0096FE20 /* PirataPerneta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CACCC7B1AE7103C0096FE20 /* PirataPerneta.swift */; };
@@ -236,7 +240,6 @@
 		9CDBB45A1ADF6B0400A9BABC /* exitLeft.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB4591ADF6B0400A9BABC /* exitLeft.png */; };
 		9CDBB45C1ADF6B1100A9BABC /* home.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB45B1ADF6B1100A9BABC /* home.png */; };
 		9CDBB45E1ADF6B2E00A9BABC /* return.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB45D1ADF6B2E00A9BABC /* return.png */; };
-		9CDBB4661ADF70AD00A9BABC /* lineDark37.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB4651ADF70AD00A9BABC /* lineDark37.png */; };
 		9CDBB46B1ADF728600A9BABC /* textGameOver.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB4691ADF728600A9BABC /* textGameOver.png */; };
 		9CDBB46C1ADF728600A9BABC /* textGetReady.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB46A1ADF728600A9BABC /* textGetReady.png */; };
 		9CDBB4961ADF75FF00A9BABC /* letterA.png in Resources */ = {isa = PBXBuildFile; fileRef = 9CDBB47C1ADF75FF00A9BABC /* letterA.png */; };
@@ -695,6 +698,10 @@
 		9C0D6EF31ADC2C3A00387DB8 /* MusicInGame.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = MusicInGame.mp3; sourceTree = "<group>"; };
 		9C0D6EF41ADC2C3A00387DB8 /* SoundFXButtonTap.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = SoundFXButtonTap.mp3; sourceTree = "<group>"; };
 		9C0D6EF51ADC2C3A00387DB8 /* SoundFXPuf.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = SoundFXPuf.mp3; sourceTree = "<group>"; };
+		9C4FD7101AEDBC6400565650 /* arrowRight.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = arrowRight.png; sourceTree = "<group>"; };
+		9C4FD7121AEDBC8D00565650 /* cross.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = cross.png; sourceTree = "<group>"; };
+		9C4FD7141AEDBC9900565650 /* exit.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = exit.png; sourceTree = "<group>"; };
+		9C4FD7161AEDBCED00565650 /* pause.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pause.png; sourceTree = "<group>"; };
 		9C60F7591AE628620078334A /* PlayerShot.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlayerShot.swift; sourceTree = "<group>"; };
 		9CACCC791AE704220096FE20 /* DeadLine.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeadLine.swift; sourceTree = "<group>"; };
 		9CACCC7B1AE7103C0096FE20 /* PirataPerneta.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PirataPerneta.swift; sourceTree = "<group>"; };
@@ -706,7 +713,6 @@
 		9CDBB4591ADF6B0400A9BABC /* exitLeft.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = exitLeft.png; sourceTree = "<group>"; };
 		9CDBB45B1ADF6B1100A9BABC /* home.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = home.png; sourceTree = "<group>"; };
 		9CDBB45D1ADF6B2E00A9BABC /* return.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = return.png; sourceTree = "<group>"; };
-		9CDBB4651ADF70AD00A9BABC /* lineDark37.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = lineDark37.png; sourceTree = "<group>"; };
 		9CDBB4691ADF728600A9BABC /* textGameOver.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = textGameOver.png; sourceTree = "<group>"; };
 		9CDBB46A1ADF728600A9BABC /* textGetReady.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = textGetReady.png; sourceTree = "<group>"; };
 		9CDBB47C1ADF75FF00A9BABC /* letterA.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = letterA.png; sourceTree = "<group>"; };
@@ -1670,8 +1676,11 @@
 		9CDBB4541ADF61AF00A9BABC /* Button */ = {
 			isa = PBXGroup;
 			children = (
+				9C4FD7121AEDBC8D00565650 /* cross.png */,
+				9C4FD7141AEDBC9900565650 /* exit.png */,
+				9C4FD7161AEDBCED00565650 /* pause.png */,
+				9C4FD7101AEDBC6400565650 /* arrowRight.png */,
 				9CDBB4591ADF6B0400A9BABC /* exitLeft.png */,
-				9CDBB4651ADF70AD00A9BABC /* lineDark37.png */,
 				9CDBB4691ADF728600A9BABC /* textGameOver.png */,
 				9CDBB46A1ADF728600A9BABC /* textGetReady.png */,
 				9CDBB45B1ADF6B1100A9BABC /* home.png */,
@@ -1806,6 +1815,7 @@
 				9CDBB4AB1ADF75FF00A9BABC /* letterV.png in Resources */,
 				9CDBB4A61ADF75FF00A9BABC /* letterQ.png in Resources */,
 				1255545219C0D90600EC663C /* Default@2x.png in Resources */,
+				9C4FD7131AEDBC8D00565650 /* cross.png in Resources */,
 				9CDBB4A11ADF75FF00A9BABC /* letterL.png in Resources */,
 				9CDBB49E1ADF75FF00A9BABC /* letterI.png in Resources */,
 				9CDBB4961ADF75FF00A9BABC /* letterA.png in Resources */,
@@ -1817,6 +1827,7 @@
 				9C0D6EE41ADC2C1800387DB8 /* player-ipadhd.png in Resources */,
 				9CDBB4A31ADF75FF00A9BABC /* letterN.png in Resources */,
 				9C0D6EF01ADC2C1800387DB8 /* player-ipad.png in Resources */,
+				9C4FD7151AEDBC9900565650 /* exit.png in Resources */,
 				9C0D6EF11ADC2C1800387DB8 /* powerUP-ipad.png in Resources */,
 				9C0D6EF61ADC2C3A00387DB8 /* MusicInGame.mp3 in Resources */,
 				9C0D6EDE1ADC2C1800387DB8 /* energiaVermelha-ipadhd.png in Resources */,
@@ -1825,7 +1836,6 @@
 				9CDBB4AE1ADF75FF00A9BABC /* letterY.png in Resources */,
 				9C0D6EE01ADC2C1800387DB8 /* PirataPeixe-ipadhd.plist in Resources */,
 				9CDBB4991ADF75FF00A9BABC /* letterD.png in Resources */,
-				9CDBB4661ADF70AD00A9BABC /* lineDark37.png in Resources */,
 				9CDBB4A71ADF75FF00A9BABC /* letterR.png in Resources */,
 				9CDBB4AA1ADF75FF00A9BABC /* letterU.png in Resources */,
 				9CDBB45A1ADF6B0400A9BABC /* exitLeft.png in Resources */,
@@ -1838,6 +1848,7 @@
 				9C0D6EE81ADC2C1800387DB8 /* energiaAmarela-ipad.png in Resources */,
 				9CDBB4A81ADF75FF00A9BABC /* letterS.png in Resources */,
 				9C0D6EEC1ADC2C1800387DB8 /* PirataPeixe-ipad.plist in Resources */,
+				9C4FD7171AEDBCED00565650 /* pause.png in Resources */,
 				9CDBB4A41ADF75FF00A9BABC /* letterO.png in Resources */,
 				9CDBB4AD1ADF75FF00A9BABC /* letterX.png in Resources */,
 				9CDBB49A1ADF75FF00A9BABC /* letterE.png in Resources */,
@@ -1856,6 +1867,7 @@
 				9C0D6EE71ADC2C1800387DB8 /* bgCenario-ipad.png in Resources */,
 				9C0D6EE61ADC2C1800387DB8 /* tiro-ipadhd.png in Resources */,
 				9CDBB4981ADF75FF00A9BABC /* letterC.png in Resources */,
+				9C4FD7111AEDBC6400565650 /* arrowRight.png in Resources */,
 				9CDBB4AF1ADF75FF00A9BABC /* letterZ.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

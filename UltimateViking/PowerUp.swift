@@ -55,7 +55,7 @@ internal class PowerUp : CCNode {
         
         self.isAvailable = false
         self.removeFromParent()
-        (self.targetID as! GameScene).isPoweredUp = true
+        (self.targetID as! GameScene).tookPowerUp()
         
         // Termina o PowerUp depois de 10 segundos
         DelayHelper.sharedInstance.callFunc(self.eventSelector!, onTarget: self.targetID!, withDelay: 10.0)
