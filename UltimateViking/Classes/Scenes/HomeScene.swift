@@ -19,7 +19,7 @@ class HomeScene : CCScene {
 		super.init()
 
         //Backgroud
-        let bg1:CCSprite = CCSprite(imageNamed: "bgCenario-ipadhd.png")
+        let bg1:CCSprite = CCSprite(imageNamed: "bgCenario.png")
         bg1.position = CGPointMake(0, 0)
         bg1.anchorPoint = CGPointMake(0, 0)
         self.addChild(bg1)
@@ -46,7 +46,7 @@ class HomeScene : CCScene {
         startButton.scale = 0.7
         self.addChild(startButton)
         
-        let bg2:CCSprite = CCSprite(imageNamed: "player-ipadhd.png")
+        let bg2:CCSprite = CCSprite(imageNamed: "player.png")
         bg2.position = CGPointMake(150, self.screenSize.height/2.0 - 50)
         bg2.anchorPoint = CGPointMake(0.5, 0.5)
         bg2.scale = 2.0
@@ -70,8 +70,8 @@ class HomeScene : CCScene {
         score2.anchorPoint = CGPointMake(0.5, 0.5)
         self.addChild(score2)
         
-        CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPerneta-ipadhd.plist",
-            textureFilename:"PirataPerneta-ipadhd.png")
+        CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPerneta.plist",
+            textureFilename:"PirataPerneta.png")
         let ccFrameName1:CCSpriteFrame = CCSpriteFrame.frameWithImageNamed("Pirata 10006.png") as! CCSpriteFrame
         let pirateOneLegSprite:CCSprite = CCSprite.spriteWithSpriteFrame(ccFrameName1) as! CCSprite
         pirateOneLegSprite.position = CGPointMake(self.screenSize.width - 140, self.screenSize.height - 275)
@@ -79,8 +79,8 @@ class HomeScene : CCScene {
         pirateOneLegSprite.scale = 2.0
         self.addChild(pirateOneLegSprite)
 
-        CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPeixe-ipadhd.plist",
-            textureFilename:"PirataPeixe-ipadhd.png")
+        CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPeixe.plist",
+            textureFilename:"PirataPeixe.png")
         let ccFrameName2:CCSpriteFrame = CCSpriteFrame.frameWithImageNamed("Pirata 20001.png") as! CCSpriteFrame
         let pirateFishSprite:CCSprite = CCSprite.spriteWithSpriteFrame(ccFrameName2) as! CCSprite
         pirateFishSprite.position = CGPointMake(self.screenSize.width - 220, 150)

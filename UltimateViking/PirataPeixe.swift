@@ -23,8 +23,8 @@ class PirataPeixe : CCSprite {
         
         // Configuracoes default
         
-        CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPeixe-ipadhd.plist",
-            textureFilename:"PirataPeixe-ipadhd.png")
+        CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPeixe.plist",
+            textureFilename:"PirataPeixe.png")
         let ccFrameName2:CCSpriteFrame = CCSpriteFrame.frameWithImageNamed("Pirata 20001.png") as! CCSpriteFrame
         let pirateFishSprite:CCSprite = CCSprite.spriteWithSpriteFrame(ccFrameName2) as! CCSprite
         

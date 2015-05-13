@@ -18,7 +18,7 @@ class GameScene: CCScene {
     private var physicsWorld:CCPhysicsNode = CCPhysicsNode()
     
     private var deadLine:DeadLine = DeadLine()
-    private var player:CCSprite = CCSprite(imageNamed: "player-ipadhd.png")
+    private var player:CCSprite = CCSprite(imageNamed: "player.png")
     private var damage:Int = 4
     
     
@@ -66,7 +66,7 @@ class GameScene: CCScene {
         self.physicsWorld.gravity = CGPointZero
         self.addChild(self.physicsWorld, z:0)
         
-        let bg1:CCSprite = CCSprite(imageNamed: "bgCenario-ipadhd.png")
+        let bg1:CCSprite = CCSprite(imageNamed: "bgCenario.png")
         bg1.position = CGPointMake(0, 0)
         bg1.anchorPoint = CGPointMake(0, 0)
         self.physicsWorld.addChild(bg1, z:ObjectsLayers.Background.rawValue)
@@ -120,7 +120,7 @@ class GameScene: CCScene {
     }
     
     func playerDoShot(shotTarget:CGPoint) {
-        let shot:PlayerShot = PlayerShot(imageNamed:"tiro-ipadhd.png")
+        let shot:PlayerShot = PlayerShot(imageNamed:"tiro.png")
         shot.anchorPoint = CGPointMake(0.5, 0.5)
         //shot.position = self.player.position
         shot.position = CGPointMake(self.player.position.x + 50, self.player.position.y + 10)
@@ -174,7 +174,7 @@ class GameScene: CCScene {
     
     func createParticleAtPosition(aPosition:CGPoint) {
         // Config File
-        var particleFile:CCParticleSystem = CCParticleSystem(file: "fire-ipadhd.plist")
+        var particleFile:CCParticleSystem = CCParticleSystem(file: "fire.plist")
         particleFile.position = aPosition
         particleFile.autoRemoveOnFinish = true
         self.addChild(particleFile, z:ObjectsLayers.Player.rawValue)

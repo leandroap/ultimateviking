@@ -15,7 +15,7 @@ class DeadLine : CCSprite {
     
     // MARK: - Private Objects
     var actualStrikeFrame:Int = 0;
-    var deadLine:CCSprite = CCSprite(imageNamed: "energiaVerde-ipadhd.png");
+    var deadLine:CCSprite = CCSprite(imageNamed: "energiaVerde.png");
     
     // MARK: - Life Cycle
     override init() {
@@ -75,14 +75,14 @@ class DeadLine : CCSprite {
         self.actualStrikeFrame++
         
         switch(self.actualStrikeFrame) {
-            case 0: frame="energiaVerde-ipadhd.png"; break;
-            case 1: frame="energiaAmarela-ipadhd.png"; break;
-            case 2: frame="energiaVermelha-ipadhd.png"; break;
+            case 0: frame="energiaVerde.png"; break;
+            case 1: frame="energiaAmarela.png"; break;
+            case 2: frame="energiaVermelha.png"; break;
             case 3:
-                frame="energiaVermelha-ipadhd.png";
+                frame="energiaVermelha.png";
                 self.gameSceneRef!.doGameOver();
                 break;
-            default:frame="energiaVerde-ipadhd.png"; break;
+            default:frame="energiaVerde.png"; break;
         }
         
         self.deadLine.spriteFrame = CCSprite(imageNamed: frame as String).spriteFrame;

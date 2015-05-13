@@ -24,8 +24,8 @@ class PirataPerneta : CCSprite {
         
         // Configuracoes default
 
-        CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPerneta-ipadhd.plist",
-            textureFilename:"PirataPerneta-ipadhd.png")
+        CCSpriteFrameCache.sharedSpriteFrameCache().addSpriteFramesWithFile("PirataPerneta.plist",
+            textureFilename:"PirataPerneta.png")
         let ccFrameName1:CCSpriteFrame = CCSpriteFrame.frameWithImageNamed("Pirata 10001.png") as! CCSpriteFrame
         let pirateOneLegSprite:CCSprite = CCSprite.spriteWithSpriteFrame(ccFrameName1) as! CCSprite
         

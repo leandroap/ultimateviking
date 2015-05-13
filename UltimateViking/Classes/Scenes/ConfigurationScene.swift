@@ -27,7 +27,7 @@ class ConfigurationScene : CCScene {
                          + "46754 - Mozart Falcão"
         
         
-        let bg1:CCSprite = CCSprite(imageNamed: "bgCenario-ipadhd.png")
+        let bg1:CCSprite = CCSprite(imageNamed: "bgCenario.png")
         bg1.position = CGPointMake(0, 0)
         bg1.anchorPoint = CGPointMake(0, 0)
         self.addChild(bg1)

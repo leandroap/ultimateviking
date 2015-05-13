@@ -14,7 +14,7 @@ internal class PowerUp : CCNode {
     
     // MARK: - Private Objects
     private var isAvailable:Bool = true
-    private var spritePowerUp:CCSprite = CCSprite(imageNamed: "powerUP-ipadhd.png")
+    private var spritePowerUp:CCSprite = CCSprite(imageNamed: "powerUP.png")
     
     // MARK: - Life Cycle
     override init() {
